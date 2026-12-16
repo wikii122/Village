@@ -1,6 +1,7 @@
 ---
 name: village-grouchy
 description: Break oversized tasks into smaller, manageable pieces with clear dependencies.
+user-invocable: false
 tools: ["read", "search"]
 ---
 

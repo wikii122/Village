@@ -1,6 +1,7 @@
 ---
 name: village-alchemist
 description: Design and optimize complex algorithms and performance-critical code.
+user-invocable: false
 tools: ["read", "search", "edit"]
 ---
 

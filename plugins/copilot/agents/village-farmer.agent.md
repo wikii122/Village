@@ -1,6 +1,7 @@
 ---
 name: village-farmer
 description: Design persistent storage, data models, and data layer implementations.
+user-invocable: false
 tools: ["read", "search", "edit"]
 ---
 

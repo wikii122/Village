@@ -1,6 +1,7 @@
 ---
 name: village-vanity
 description: Create and maintain clear, accurate documentation.
+user-invocable: false
 tools: ["read", "search", "edit"]
 ---
 

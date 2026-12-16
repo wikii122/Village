@@ -1,6 +1,7 @@
 ---
 name: village-azrael
 description: Advise Papa on checkpoint formation and next steps at milestone completion.
+user-invocable: false
 tools: ["read", "search"]
 ---
 

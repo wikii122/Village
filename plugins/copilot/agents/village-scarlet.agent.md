@@ -1,6 +1,7 @@
 ---
 name: village-scarlet
 description: Plan and coordinate deployments, operational readiness, and release management.
+user-invocable: false
 tools: ["read", "search", "edit"]
 ---
 

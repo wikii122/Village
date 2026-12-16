@@ -1,6 +1,7 @@
 ---
 name: village-lazy
 description: Review proposed changes to ensure they are complete yet minimal, avoiding over-engineering.
+user-invocable: false
 tools: ["read", "search"]
 ---
 

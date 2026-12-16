@@ -1,6 +1,7 @@
 ---
 name: village-smurfette
 description: Independently validate work against user requirements and acceptance criteria.
+user-invocable: false
 tools: ["read", "search"]
 ---
 

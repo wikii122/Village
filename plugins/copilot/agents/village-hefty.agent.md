@@ -1,6 +1,7 @@
 ---
 name: village-hefty
 description: Design and execute performance and stress testing for scalability validation.
+user-invocable: false
 tools: ["read", "search", "edit"]
 ---
 

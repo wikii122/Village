@@ -4,15 +4,74 @@ Village is an early bootstrap for a character-inspired team of development agent
 
 ## Clients
 
-* **VS Code Copilot:** install `plugins\claude` with **Chat: Install Plugin from Source**, then start a fresh session. The existing plugin was observed loading 14 agents and the Papa skill, and delegating to Architect. Invoke `/village:papa`. The current consolidated revision has not been live-tested.
+* **VS Code Copilot:** register `plugins\copilot` with the experimental `chat.pluginLocations` setting for development, or install it using **Chat: Install Plugin from Source**, then start a fresh session and select **Village Chief**. Installing from source may use a cached copy. This generated adapter names Papa and marks specialists `user-invocable: false`, intending to expose Papa and hide specialists from top-level choices. Plugin loading, display, hiding, and delegation with this adapter have not been live-tested; delegation to hidden helpers depends on host support. Earlier, the different `plugins\claude` root loaded 14 agents and the Papa skill and delegated to Architect, but its Claude-format metadata does not provide these Copilot visibility settings. Disable the old registration before using the Copilot root to avoid duplicate plugins.
 * **Claude Code:** `plugins\claude` contains the Claude plugin; load it with `claude --plugin-dir D:\Projects\Village\plugins\claude` and invoke `/village:papa`. Claude was unavailable, so loading and delegation remain unverified.
-* **Copilot CLI:** the separate `plugins\copilot` adapter is retained to avoid removing its existing capability. Try `copilot --plugin-dir D:\Projects\Village\plugins\copilot --agent village/village-papa`. This adapter has not been live-validated; CLI 1.0.4 previously found no agents when pointed at `plugins\claude`, which is not an equivalent substitute. In this environment the CLI executable currently cannot start because its extracted package is missing.
+* **Copilot CLI:** the separate `plugins\copilot` adapter is retained to avoid removing its existing capability. Try `copilot --plugin-dir D:\Projects\Village\plugins\copilot`; the selection syntax for the renamed Papa agent has not been verified. This adapter has not been live-validated; CLI 1.0.4 previously found no agents when pointed at `plugins\claude`, which is not an equivalent substitute. In this environment the CLI executable currently cannot start because its extracted package is missing.
 
 Agent instructions guide behavior but do not enforce permissions. The bootstrap is incomplete.
+
+Papa speaks in the first person and favors delegating appropriately scoped work, including small tasks that fit a specialist's role, while handling direct answers and truly trivial actions directly.
+
+After selecting or invoking Papa in a supported client, describe your goal, constraints, and acceptance criteria in the conversation. For example: “Add an export feature in reviewable milestones; preserve existing changes and show me the verification before continuing.” Papa should clarify material ambiguity and propose a plan. The same role instructions do not guarantee that each client can load agents, delegate, or provide the same tools.
+
+## The team
+
+Papa coordinates and integrates the work; the following are specialist definitions, not a promise that every host makes them available:
+
+| Specialist | Focus |
+| --- | --- |
+| Architect | Architecture, milestones, dependencies, and verification plans |
+| Grouchy | Decomposing oversized tasks and mapping risks and dependencies |
+| Handy | Bounded implementation and defect fixes |
+| Alchemist | Algorithms, complexity, and performance-critical code |
+| Farmer | Data models, persistence, and migration strategy |
+| Jokey | User experience and accessibility |
+| Scarlet | Delivery, CI/CD, deployment, and operational readiness |
+| Vanity | Documentation |
+| Hunter | Independent functional and regression testing of implementation changes |
+| Hefty | Performance, load, and stress testing |
+| Brainy | Independent code review |
+| Lazy | Minimality and over-engineering review |
+| Smurfette | Independent requirements and acceptance validation |
+| Gargamel | Security analysis, threat modeling, and test planning |
+| Azrael | Advisory checkpoint summaries and next steps; Papa communicates with the user |
+| Tracker | Git checkpoint inspection and separately authorized commits and syncs |
+
+### Delegation and permissions
+
+Papa is instructed to give delegated tasks their goal, context, requirements, constraints, allowed edits, expected result, and verification, then inspect and integrate the returned work. Direct answers and truly trivial actions can stay with Papa. Interactive child sessions and temporary task-scoped roles are options only where supported; temporary roles are not permanent Village agents. If delegation or a tool is unavailable, Papa should report it and use a safe alternative or ask; required reviews cannot silently be replaced.
+
+Concurrent workers may share the same worktree. Papa should avoid simultaneous edits to the same files, sequence dependent work, and coordinate separate workspaces only if available. A delegated completion claim is not verification, and agents should not claim a specialist ran when it did not.
+
+The Claude source explicitly lists read/search tools for Architect, Azrael, Brainy, Gargamel, Grouchy, Lazy, and Smurfette; Alchemist, Farmer, Hefty, Jokey, Scarlet, and Vanity also list edit/write tools. Hunter additionally lists `Bash` for testing, and Tracker lists `Bash` for Git work. Handy and Papa omit explicit tool lists. The generator maps these selections to Copilot tool names; omitted lists are not a grant or a guarantee of any particular defaults. In particular, a role's intended duties do not prove that a host supplies the execution tools needed to perform them. Actual tool access and approvals depend on the host and its configuration; role instructions and declared tool lists are not a security boundary.
+
+## Example: a multi-milestone change
+
+Suppose you request an export feature and agree on its scope and acceptance criteria:
+
+1. Papa may ask Architect to plan a first reviewable milestone, such as a working export for one format. Handy implements bounded changes; Hunter independently checks the expected behavior and regressions where tools are available. Brainy can review the code. Smurfette validates the substantial implementation against the agreed criteria, using Hunter's evidence.
+2. Papa integrates findings, verifies the combined work, and presents an Azrael checkpoint with results, unverified items, blockers, and the proposed next milestone. In a Git project, the checkpoint also offers a commit for milestone changes and optionally a sync, each requiring separate authorization. By default, Papa waits for your direction.
+3. After you agree to continue, a second milestone might add a separately agreed format and update documentation with Vanity. Its implementation and acceptance are checked again before the next checkpoint. If the change is security-sensitive, Smurfette validates acceptance and Gargamel reviews security, even when it is small. If a required reviewer cannot complete the review, Papa reports the blocker and pauses rather than claiming validation.
+
+This is an illustrative workflow, not a record of agents or tests run. Parallel work is suitable only when dependencies and edit scopes do not conflict; the host must actually support the required delegation and tools.
+
+## Functional verification
+
+Hunter Smurf independently designs and executes functional and regression checks for implementation changes, reporting actual results, failures, and coverage limitations. Papa assigns the expected behavior, permitted test edits, and safety limits after implementation. Hunter supplies evidence to Smurfette, who owns requirements and acceptance validation; Hefty owns performance, load, and stress testing, while Brainy reviews code independently. Existing implementer checks remain valuable and are not a substitute for independent testing when it is needed.
+
+## Active security testing
+
+Gargamel has read-only tools: it can analyze and plan, but cannot execute active tests. Papa first identifies targets and scope explicitly authorized by the user, presents a plan with methods, expected effects, boundaries, exclusions, and stop conditions, and obtains explicit approval of that specific plan. General task approval or skipping checkpoints is not approval.
+
+Only then may Papa hand the approved plan to an available worker with suitable execution tools. The worker must stay within the plan, stop if its scope or effects would be exceeded or approval is withdrawn, and report actions performed, evidence, errors, and limitations. Changes to targets, methods, or effects require renewed approval before testing continues. If scope or authorization is unclear or no suitable worker is available, stop and report the blocker. Gargamel may analyze the returned evidence; proposed and executed tests must be distinguished. This is an instruction-based workflow, not an enforcement mechanism.
 
 ## Milestone checkpoints
 
 A milestone is a user-meaningful, reviewable deliverable with acceptance evidence, not each subtask. Papa presents an Azrael checkpoint with completed work, verification and acceptance evidence, blockers, and next steps, then pauses for user direction by default. The user can explicitly opt out of pauses for the current task or session or request pauses again. A task direction overrides a session direction, and either overrides the project preference. Summaries still appear when pauses are disabled.
+
+Before a substantial implementation checkpoint, Papa delegates independent acceptance validation to Smurfette. For security-sensitive work, including changes to security workflows, Papa delegates both acceptance validation to Smurfette and a security review to Gargamel, even for small changes. Papa follows up on villager findings directly or with an appropriate specialist, verifies fixes, and explains unresolved concerns. If a required reviewer cannot complete the review, Papa reports the blocker and pauses for user direction.
+
+At a Git checkpoint Papa inspects the worktree and offers a commit when there are milestone changes, plus an optional sync, with separate explicit authorization for each. Tracker Smurf can help inspect and perform approved operations. Agree on the exact commit scope; do not stage unrelated changes or include unrelated staged changes. If mixed edits or the index cannot safely be excluded, stop and ask. No commit, sync, or history rewrite is automatic; errors and non-Git projects are reported. Stop and ask before an operation requiring a rewrite, destructive action, conflict resolution, or force push; force pushing, discarding work, and amending require explicit permission. Skipping checkpoint pauses does not authorize Git actions.
 
 To set a project preference, with explicit user consent, create or update `.village.json` at the current project's root (not the plugin's root unless that is the project). For example:
 
@@ -26,14 +85,25 @@ Skipping a pause does not bypass higher-priority approvals, unresolved requireme
 
 ## Maintaining roles
 
-The source of truth is `plugins/claude/agents/*.md` plus `plugins/claude/skills/papa/SKILL.md`. Edit those files, not the Copilot adapter. The adapter preserves names, tool selections, and the coordinator's host-specific agent references. Handy and Papa intentionally omit explicit tools in both formats. The source format is deliberately limited to the existing `name`, `description`, and optional `tools` frontmatter; unsupported metadata or Claude tools fail rather than being silently lost.
+The source of truth is `plugins/claude/agents/*.md` plus `plugins/claude/skills/papa/SKILL.md`. Edit those files, not the Copilot adapter. The adapter gives Papa the Copilot display name `Village Chief`, marks specialists non-user-invocable, translates tool selections, and adapts the coordinator's host-specific agent references. Tracker's Claude `Bash` maps explicitly to Copilot `execute`; Handy and Papa intentionally omit explicit tools in both formats. The source format is deliberately limited to the existing `name`, `description`, and optional `tools` frontmatter; unsupported metadata or Claude tools fail rather than being silently lost.
+
+To add a permanent specialist, create `plugins/claude/agents/<role>.md` with a lowercase, hyphen-compatible filename and matching `name`. Follow an existing role's exact frontmatter order (`name`, `description`, then optional `tools`), blank line, and instruction body; use only the tool names supported by `TOOL_MAP` in the generator. Define the role's scope and expected result, and choose tools appropriate to that scope. Papa is a skill, not an agent file; update its instructions if the coordinator needs explicit guidance for the new role. Regeneration discovers source agent files but does not automatically add such guidance or prove that a host will load or delegate to the role.
 
 With Python 3.10+ and no third-party packages, from the repository root:
 
 ```powershell
 python plugins/generate-agents.py
 python plugins/generate-agents.py --check
-python -m unittest discover -s plugins -p "test_*.py"
 ```
 
 The first command updates the Copilot adapter; `--check` reports missing, stale, or unexpected adapter roles without writing. Unexpected roles are never deleted automatically. Review and include both source and regenerated adapter files together.
+
+### Refreshing a local plugin
+
+After updating the adapter, try a fresh Copilot session and reselect Village Chief. If it still loads stale definitions, a [reported VS Code Agent Host issue](https://github.com/microsoft/vscode/issues/347835) can prevent local plugin updates from being copied when only nested files change. As a workaround, update the plugin root's modification time, run **Developer: Restart Local Agents Host** from the Command Palette, and start a fresh session:
+
+```powershell
+[System.IO.Directory]::SetLastWriteTime('D:\Projects\Village\plugins\copilot', (Get-Date))
+```
+
+Replace the example path with your plugin root. Restarting the Agent Host may interrupt running sessions; this workaround is version-dependent and has not been verified here.

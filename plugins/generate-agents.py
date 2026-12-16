@@ -17,6 +17,7 @@ TOOL_MAP = {
     "Glob": "search",
     "Edit": "edit",
     "Write": "edit",
+    "Bash": "execute",
 }
 
 
@@ -43,9 +44,11 @@ def render(source, expected_name, papa=False):
         tools_line = f"tools: {json.dumps(translated)}\n"
     if papa:
         body = re.sub(r"\bvillage:([a-z-]+)\b", r"village/village-\1", body)
+    label = "Village Chief" if papa else f"village-{name}"
+    visibility = "" if papa else "user-invocable: false\n"
     return (
-        f"---\nname: village-{name}\ndescription: {description}\n"
-        f"{tools_line}---\n\n{body}\n"
+        f"---\nname: {label}\ndescription: {description}\n"
+        f"{visibility}{tools_line}---\n\n{body}\n"
     )
 
 

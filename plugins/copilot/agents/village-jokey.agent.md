@@ -1,6 +1,7 @@
 ---
 name: village-jokey
 description: Analyze and implement user experience and accessibility improvements.
+user-invocable: false
 tools: ["read", "search", "edit"]
 ---
 

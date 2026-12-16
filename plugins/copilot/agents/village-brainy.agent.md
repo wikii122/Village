@@ -1,6 +1,7 @@
 ---
 name: village-brainy
 description: Independently review changes for correctness and missing verification.
+user-invocable: false
 tools: ["read", "search"]
 ---
 

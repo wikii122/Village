@@ -1,6 +1,7 @@
 ---
 name: village-architect
 description: Design architecture and split substantial work into reviewable milestones.
+user-invocable: false
 tools: ["read", "search"]
 ---
 
