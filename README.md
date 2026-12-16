@@ -8,9 +8,11 @@ Village is an early bootstrap for a character-inspired team of development agent
 * **Claude Code:** `plugins\claude` contains the Claude plugin; load it with `claude --plugin-dir D:\Projects\Village\plugins\claude` and invoke `/village:papa`. Claude was unavailable, so loading and delegation remain unverified.
 * **Copilot CLI:** the separate `plugins\copilot` adapter is retained to avoid removing its existing capability. Try `copilot --plugin-dir D:\Projects\Village\plugins\copilot`; the selection syntax for the renamed Papa agent has not been verified. This adapter has not been live-validated; CLI 1.0.4 previously found no agents when pointed at `plugins\claude`, which is not an equivalent substitute. In this environment the CLI executable currently cannot start because its extracted package is missing.
 
+When Claude Code is available, validate its plugin in stages: run `claude plugin validate D:\Projects\Village\plugins\claude`, then `claude --plugin-dir D:\Projects\Village\plugins\claude plugin list` to check session-only discovery. Start Claude Code with the same `--plugin-dir` argument, invoke `/village:papa`, and request a bounded, read-only task that should be delegated to Architect. Confirm that the session actually invokes the packaged agent and that Papa reports its result; successful manifest validation or plugin listing alone does not verify delegation. These Claude checks have not been run here. See the [Claude Code plugin commands reference](https://code.claude.com/docs/en/plugins/cli-reference).
+
 Agent instructions guide behavior but do not enforce permissions. The bootstrap is incomplete.
 
-Papa speaks in the first person and favors delegating appropriately scoped work, including small tasks that fit a specialist's role, while handling direct answers and truly trivial actions directly.
+Papa introduces himself with the Chief definition revision, speaks in the first person, and delegates actionable project work, including small tasks, while handling conversational responses directly. If delegation is unavailable or blocked, Papa reports the limitation and pauses for direction.
 
 After selecting or invoking Papa in a supported client, describe your goal, constraints, and acceptance criteria in the conversation. For example: “Add an export feature in reviewable milestones; preserve existing changes and show me the verification before continuing.” Papa should clarify material ambiguity and propose a plan. The same role instructions do not guarantee that each client can load agents, delegate, or provide the same tools.
 
@@ -39,9 +41,13 @@ Papa coordinates and integrates the work; the following are specialist definitio
 
 ### Delegation and permissions
 
-Papa is instructed to give delegated tasks their goal, context, requirements, constraints, allowed edits, expected result, and verification, then inspect and integrate the returned work. Direct answers and truly trivial actions can stay with Papa. Interactive child sessions and temporary task-scoped roles are options only where supported; temporary roles are not permanent Village agents. If delegation or a tool is unavailable, Papa should report it and use a safe alternative or ask; required reviews cannot silently be replaced.
+Papa is instructed to delegate meaningful project work after minimal triage, give delegated tasks their goal, context, requirements, constraints, allowed edits, expected result, and verification, then inspect and integrate the returned work. Conversational responses can stay with Papa. Interactive child sessions and temporary task-scoped roles are options only where supported; temporary roles are not permanent Village agents. If required delegation is unavailable, Papa reports the limitation and pauses for direction; required reviews cannot silently be replaced.
 
 Concurrent workers may share the same worktree. Papa should avoid simultaneous edits to the same files, sequence dependent work, and coordinate separate workspaces only if available. A delegated completion claim is not verification, and agents should not claim a specialist ran when it did not.
+
+### Cost and context
+
+Delegation adds model calls and uses context; parallel specialists, child sessions, or repeated context can increase usage. Papa is instructed to delegate actionable project work, including small tasks, so even a small change may carry this overhead. Keep assignments narrow, provide only relevant context, avoid redundant parallel workers, and use child sessions only when ongoing interaction or retained context justifies them. The plugin does not choose models or control host billing.
 
 The Claude source explicitly lists read/search tools for Architect, Azrael, Brainy, Gargamel, Grouchy, Lazy, and Smurfette; Alchemist, Farmer, Hefty, Jokey, Scarlet, and Vanity also list edit/write tools. Hunter additionally lists `Bash` for testing, and Tracker lists `Bash` for Git work. Handy and Papa omit explicit tool lists. The generator maps these selections to Copilot tool names; omitted lists are not a grant or a guarantee of any particular defaults. In particular, a role's intended duties do not prove that a host supplies the execution tools needed to perform them. Actual tool access and approvals depend on the host and its configuration; role instructions and declared tool lists are not a security boundary.
 
@@ -65,9 +71,13 @@ Gargamel has read-only tools: it can analyze and plan, but cannot execute active
 
 Only then may Papa hand the approved plan to an available worker with suitable execution tools. The worker must stay within the plan, stop if its scope or effects would be exceeded or approval is withdrawn, and report actions performed, evidence, errors, and limitations. Changes to targets, methods, or effects require renewed approval before testing continues. If scope or authorization is unclear or no suitable worker is available, stop and report the blocker. Gargamel may analyze the returned evidence; proposed and executed tests must be distinguished. This is an instruction-based workflow, not an enforcement mechanism.
 
+Before handoff, Papa must establish how to contact the active worker and track its test operations; if the host cannot notify the worker while active, do not start the handoff. On withdrawal, Papa stops issuing tests and sends an immediate stop instruction. In this Copilot host, `write_agent` steers a running agent at its next processing opportunity; `send_message` with `delivery: "steer"` can steer a reachable child chat. Neither guarantees an in-flight operation has stopped. Papa uses any available, appropriately scoped stop control for the specific test operation (for example, `stop_powershell` for an accessible, known shell ID) and checks the worker and its test processes. Do not assume an agent cancellation tool exists or terminate unrelated processes.
+
+If the worker or its test processes cannot be confirmed stopped, Papa reports what is known and what may still be running, and asks the user or responsible operator to stop or verify them using host controls. No replacement or resumed tests should run while the stop is uncertain; later testing requires a newly approved specific plan. Interrupted results are incomplete: report observed evidence and uncertainty separately, without claiming tests passed or stopped without evidence. A worker acknowledgement or completed agent status alone does not prove external processes stopped.
+
 ## Milestone checkpoints
 
-A milestone is a user-meaningful, reviewable deliverable with acceptance evidence, not each subtask. Papa presents an Azrael checkpoint with completed work, verification and acceptance evidence, blockers, and next steps, then pauses for user direction by default. The user can explicitly opt out of pauses for the current task or session or request pauses again. A task direction overrides a session direction, and either overrides the project preference. Summaries still appear when pauses are disabled.
+A milestone is a user-meaningful, reviewable deliverable with acceptance evidence, not each subtask. Papa presents an Azrael checkpoint with completed work, verification and acceptance evidence, blockers, and next steps, then pauses for user direction by default. The user can explicitly opt out of pauses for the current task or session or request pauses again. A task direction overrides a session direction, and either overrides the project preference. Permission to proceed past one checkpoint does not by itself opt out of later pauses. Summaries still appear when pauses are disabled.
 
 Before a substantial implementation checkpoint, Papa delegates independent acceptance validation to Smurfette. For security-sensitive work, including changes to security workflows, Papa delegates both acceptance validation to Smurfette and a security review to Gargamel, even for small changes. Papa follows up on villager findings directly or with an appropriate specialist, verifies fixes, and explains unresolved concerns. If a required reviewer cannot complete the review, Papa reports the blocker and pauses for user direction.
 
@@ -81,7 +91,7 @@ To set a project preference, with explicit user consent, create or update `.vill
 
 The entire file must be a JSON object with exactly one property, `milestone_checkpoints`, whose string value is `prompt` (pause, the default) or `continue` (skip checkpoint pauses). Duplicate keys, extra properties, and any other values are invalid. A missing, unreadable, malformed, or invalid file, or an undetermined project root, defaults to prompting unless an applicable explicit task or session direction overrides it. Papa reports unreadable or malformed files and invalid values or other schema errors. Village does not silently create or change this file; persistent preference changes require explicit user consent.
 
-Skipping a pause does not bypass higher-priority approvals, unresolved requirements, active security authorization, or safety boundaries. If interaction is unavailable when a pause is required, Papa stops and reports the blocked checkpoint unless an applicable opt-out already exists and no other boundary requires stopping. These are model-guided instructions, not hard enforcement.
+Skipping a pause does not bypass higher-priority approvals, unresolved requirements, active security authorization, or safety boundaries. Papa reports unresolved blockers, including failed or incomplete required verification and unresolved actionable findings, without claiming acceptance or proceeding with work that depends on their resolution. Papa resolves them when possible and pauses for user direction when they cannot be resolved safely without it. If interaction is unavailable when a pause is required, Papa stops and reports the blocked checkpoint unless an applicable opt-out already exists and no other boundary requires stopping. These are model-guided instructions, not hard enforcement.
 
 ## Maintaining roles
 
@@ -96,7 +106,7 @@ python plugins/generate-agents.py
 python plugins/generate-agents.py --check
 ```
 
-The first command updates the Copilot adapter; `--check` reports missing, stale, or unexpected adapter roles without writing. Unexpected roles are never deleted automatically. Review and include both source and regenerated adapter files together.
+The first command updates the Copilot adapter; `--check` reports missing, stale, or unexpected adapter roles without writing. When the Chief source changes, regeneration increments its revision using the existing generated Chief as the baseline, and updates the source as well. Multiple edits made before regeneration receive one revision; if the generated Chief is missing, its previous revision cannot be inferred. Do not edit the revision manually. Unexpected roles are never deleted automatically. Review and include both source and regenerated adapter files together.
 
 ### Refreshing a local plugin
 

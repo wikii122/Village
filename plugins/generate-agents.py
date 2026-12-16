@@ -65,6 +65,30 @@ def build_outputs(source_agents=SOURCE_AGENTS, source_papa=SOURCE_PAPA):
     return outputs
 
 
+def update_papa_revision(source, target):
+    """Increment the source revision when the generated Chief definition changes."""
+    text = source.read_text(encoding="utf-8")
+    pattern = r"^Chief definition revision: ([1-9][0-9]*)\."
+    matches = list(re.finditer(pattern, text, re.MULTILINE))
+    if len(matches) != 1:
+        raise ValueError(f"Expected exactly one Chief definition revision in {source}")
+    if not target.exists():
+        return
+    previous = target.read_text(encoding="utf-8")
+    old_matches = list(re.finditer(pattern, previous, re.MULTILINE))
+    if not old_matches:
+        return
+    if len(old_matches) != 1:
+        raise ValueError(f"Expected exactly one Chief definition revision in {target}")
+    if render(source, "papa", papa=True) == previous:
+        return
+    old_revision = int(old_matches[0][1])
+    if int(matches[0][1]) <= old_revision:
+        start, end = matches[0].span(1)
+        source.write_text(text[:start] + str(old_revision + 1) + text[end:],
+                          encoding="utf-8", newline="\n")
+
+
 def sync(outputs, output_dir=OUTPUT, check=False):
     """Check or update only expected adapters; never remove unexpected files."""
     existing = {file.name for file in output_dir.glob("*.agent.md")}
@@ -88,6 +112,10 @@ def main():
     args = parser.parse_args()
     try:
         outputs = build_outputs()
+        if not args.check:
+            sync(outputs, check=True)
+            update_papa_revision(SOURCE_PAPA, OUTPUT / "village-papa.agent.md")
+            outputs = build_outputs()
         stale = sync(outputs, check=args.check)
     except (OSError, ValueError) as error:
         print(error, file=sys.stderr)
