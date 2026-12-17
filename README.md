@@ -47,9 +47,9 @@ Concurrent workers may share the same worktree. Papa should avoid simultaneous e
 
 ### Cost and context
 
-Delegation adds model calls and uses context; parallel specialists, child sessions, or repeated context can increase usage. Papa is instructed to delegate actionable project work, including small tasks, so even a small change may carry this overhead. Keep assignments narrow, provide only relevant context, avoid redundant parallel workers, and use child sessions only when ongoing interaction or retained context justifies them. The plugin does not choose models or control host billing.
+Delegation adds calls and uses context, but smaller tasks may run on cheaper models. Overall cost depends on model selection, context, number of calls, and host pricing; delegation can reduce or increase it. Keep assignments narrow, provide only relevant context, avoid redundant parallel workers, and use child sessions only when ongoing interaction or retained context justifies them. Village does not pin models or control host billing.
 
-The Claude source explicitly lists read/search tools for Architect, Azrael, Brainy, Gargamel, Grouchy, Lazy, and Smurfette; Alchemist, Farmer, Hefty, Jokey, Scarlet, and Vanity also list edit/write tools. Hunter additionally lists `Bash` for testing, and Tracker lists `Bash` for Git work. Handy and Papa omit explicit tool lists. The generator maps these selections to Copilot tool names; omitted lists are not a grant or a guarantee of any particular defaults. In particular, a role's intended duties do not prove that a host supplies the execution tools needed to perform them. Actual tool access and approvals depend on the host and its configuration; role instructions and declared tool lists are not a security boundary.
+The Claude source explicitly lists read/search tools for Architect, Azrael, Brainy, Gargamel, Grouchy, Lazy, and Smurfette; Alchemist, Farmer, Hefty, Jokey, Scarlet, and Vanity also list edit/write tools. Hefty and Hunter additionally list `Bash` for testing, and Tracker lists `Bash` for Git work. Handy and Papa omit explicit tool lists. The generator maps these selections to Copilot tool names; omitted lists are not a grant or a guarantee of any particular defaults. In particular, a role's intended duties do not prove that a host supplies the execution tools needed to perform them. Actual tool access and approvals depend on the host and its configuration; role instructions and declared tool lists are not a security boundary.
 
 ## Example: a multi-milestone change
 
@@ -110,10 +110,10 @@ The first command updates the Copilot adapter; `--check` reports missing, stale,
 
 ### Refreshing a local plugin
 
-After updating the adapter, try a fresh Copilot session and reselect Village Chief. If it still loads stale definitions, a [reported VS Code Agent Host issue](https://github.com/microsoft/vscode/issues/347835) can prevent local plugin updates from being copied when only nested files change. As a workaround, update the plugin root's modification time, run **Developer: Restart Local Agents Host** from the Command Palette, and start a fresh session:
+After updating the adapter, try a fresh Copilot session and reselect Village Chief. If it still loads stale definitions, a [reported VS Code Agent Host issue](https://github.com/microsoft/vscode/issues/347835) can prevent local plugin updates from being copied when only nested files change. The issue suggests updating the plugin root's modification time, running **Developer: Restart Local Agents Host** from the Command Palette, and starting a fresh session:
 
 ```powershell
 [System.IO.Directory]::SetLastWriteTime('D:\Projects\Village\plugins\copilot', (Get-Date))
 ```
 
-Replace the example path with your plugin root. Restarting the Agent Host may interrupt running sessions; this workaround is version-dependent and has not been verified here.
+Replace the example path with your plugin root. Restarting the Agent Host may interrupt running sessions. This workaround did not refresh the cached Chief in one local test; installing `plugins\copilot` again with **Chat: Install Plugin from Source** and starting an independent session did load Chief revision 1. If duplicate Village plugins appear, disable the older registration to avoid ambiguity. Check the revision stated by the Chief in a fresh session rather than assuming either method refreshed it.
