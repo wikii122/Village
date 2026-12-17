@@ -39,6 +39,9 @@ Papa coordinates and integrates the work; the following are specialist definitio
 | Gargamel | Security analysis, threat modeling, and test planning |
 | Reporter | Advisory checkpoint summaries and next steps; Papa communicates with the user |
 | Tracker | Git checkpoint inspection and separately authorized commits and syncs |
+| Nosey | Read-only codebase and dependency research |
+| Clumsy | Reproducing failures and finding root causes before fixes |
+| Miner | Dependency upgrades and compatibility migrations |
 
 ### Delegation and permissions
 
@@ -50,7 +53,7 @@ Concurrent workers may share the same worktree. Papa should avoid simultaneous e
 
 Delegation adds calls and uses context, but smaller tasks may run on cheaper models. Overall cost depends on model selection, context, number of calls, and host pricing; delegation can reduce or increase it. Keep assignments narrow, provide only relevant context, avoid redundant parallel workers, and use child sessions only when ongoing interaction or retained context justifies them. Village does not pin models or control host billing.
 
-The Claude source explicitly lists read/search tools for Architect, Reporter, Brainy, Gargamel, Tailor, Lazy, Jokey, and Smurfette; Alchemist, Farmer, Hefty, Marco, Vanity, and Poet also list edit/write tools. Hefty and Hunter additionally list `Bash` for testing, and Tracker lists `Bash` for Git work. Handy and Papa omit explicit tool lists. The generator maps these selections to Copilot tool names; omitted lists are not a grant or a guarantee of any particular defaults. In particular, a role's intended duties do not prove that a host supplies the execution tools needed to perform them. Actual tool access and approvals depend on the host and its configuration; role instructions and declared tool lists are not a security boundary.
+The Claude source explicitly lists read/search tools for Architect, Reporter, Brainy, Gargamel, Tailor, Lazy, Jokey, Nosey, and Smurfette; Alchemist, Farmer, Hefty, Marco, Vanity, Poet, and Miner also list edit/write tools. Hefty, Hunter, and Clumsy additionally list `Bash` for testing and reproduction, and Tracker lists `Bash` for Git work. Handy and Papa omit explicit tool lists. The generator maps these selections to Copilot tool names; omitted lists are not a grant or a guarantee of any particular defaults. In particular, a role's intended duties do not prove that a host supplies the execution tools needed to perform them. Actual tool access and approvals depend on the host and its configuration; role instructions and declared tool lists are not a security boundary.
 
 ## Example: a multi-milestone change
 
