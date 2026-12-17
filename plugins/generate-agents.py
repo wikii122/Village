@@ -18,6 +18,8 @@ TOOL_MAP = {
     "Edit": "edit",
     "Write": "edit",
     "Bash": "execute",
+    "WebSearch": "web",
+    "WebFetch": "web",
 }
 
 

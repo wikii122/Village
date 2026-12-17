@@ -30,6 +30,7 @@ Papa coordinates and integrates the work; the following are specialist definitio
 | Vanity | User experience, appearance, and accessibility |
 | Marco | Delivery, CI/CD, deployment, and operational readiness |
 | Poet | Documentation |
+| Reporter | Read-only external factual research with citations |
 | Hunter | Independent functional and regression testing of implementation changes |
 | Hefty | Performance, load, and stress testing |
 | Brainy | Independent code review |
@@ -37,9 +38,9 @@ Papa coordinates and integrates the work; the following are specialist definitio
 | Jokey | Mischievous edge-case and misuse scenario design for Hunter to run |
 | Smurfette | Independent requirements and acceptance validation |
 | Gargamel | Security analysis, threat modeling, and test planning |
-| Reporter | Advisory checkpoint summaries and next steps; Papa communicates with the user |
+| Narrator | Advisory checkpoint summaries and next steps; Papa communicates with the user |
 | Tracker | Git checkpoint inspection and separately authorized commits and syncs |
-| Nosey | Read-only codebase and dependency research |
+| Nosey | Read-only codebase exploration and internal dependency tracing |
 | Clumsy | Reproducing failures and finding root causes before fixes |
 | Miner | Dependency upgrades and compatibility migrations |
 
@@ -53,14 +54,14 @@ Concurrent workers may share the same worktree. Papa should avoid simultaneous e
 
 Delegation adds calls and uses context, but smaller tasks may run on cheaper models. Overall cost depends on model selection, context, number of calls, and host pricing; delegation can reduce or increase it. Keep assignments narrow, provide only relevant context, avoid redundant parallel workers, and use child sessions only when ongoing interaction or retained context justifies them. Village does not pin models or control host billing.
 
-The Claude source explicitly lists read/search tools for Architect, Reporter, Brainy, Gargamel, Tailor, Lazy, Jokey, Nosey, and Smurfette; Alchemist, Farmer, Hefty, Marco, Vanity, Poet, and Miner also list edit/write tools. Hefty, Hunter, and Clumsy additionally list `Bash` for testing and reproduction, and Tracker lists `Bash` for Git work. Handy and Papa omit explicit tool lists. The generator maps these selections to Copilot tool names; omitted lists are not a grant or a guarantee of any particular defaults. In particular, a role's intended duties do not prove that a host supplies the execution tools needed to perform them. Actual tool access and approvals depend on the host and its configuration; role instructions and declared tool lists are not a security boundary.
+The Claude source explicitly lists read/search tools for Architect, Narrator, Brainy, Gargamel, Tailor, Lazy, Jokey, Nosey, and Smurfette; Alchemist, Farmer, Hefty, Marco, Vanity, Poet, and Miner also list edit/write tools. Reporter lists Claude's `WebSearch` and `WebFetch` tools, which the generator maps to Copilot's `web` tool alias; Reporter does not receive workspace or execution tools. Hefty, Hunter, and Clumsy additionally list `Bash` for testing and reproduction, and Tracker lists `Bash` for Git work. Handy and Papa omit explicit tool lists. The generator maps these selections to Copilot tool names; omitted lists are not a grant or a guarantee of any particular defaults. In particular, a role's intended duties do not prove that a host supplies the execution tools needed to perform them. Actual tool access and approvals depend on the host and its configuration; role instructions and declared tool lists are not a security boundary.
 
 ## Example: a multi-milestone change
 
 Suppose you request an export feature and agree on its scope and acceptance criteria:
 
 1. Papa may ask Architect to plan a first reviewable milestone, such as a working export for one format. Handy implements bounded changes; Hunter independently checks the expected behavior and regressions where tools are available. Brainy can review the code. Smurfette validates the substantial implementation against the agreed criteria, using Hunter's evidence.
-2. Papa integrates findings, verifies the combined work, and presents a Reporter checkpoint with results, unverified items, blockers, and the proposed next milestone. In a Git project, the checkpoint also offers a commit for milestone changes and optionally a sync, each requiring separate authorization. By default, Papa waits for your direction.
+2. Papa integrates findings, verifies the combined work, and presents a Narrator checkpoint with results, unverified items, blockers, and the proposed next milestone. In a Git project, the checkpoint also offers a commit for milestone changes and optionally a sync, each requiring separate authorization. By default, Papa waits for your direction.
 3. After you agree to continue, a second milestone might add a separately agreed format and update documentation with Poet. Its implementation and acceptance are checked again before the next checkpoint. If the change is security-sensitive, Smurfette validates acceptance and Gargamel reviews security, even when it is small. If a required reviewer cannot complete the review, Papa reports the blocker and pauses rather than claiming validation.
 
 This is an illustrative workflow, not a record of agents or tests run. Parallel work is suitable only when dependencies and edit scopes do not conflict; the host must actually support the required delegation and tools.
@@ -81,7 +82,7 @@ If the worker or its test processes cannot be confirmed stopped, Papa reports wh
 
 ## Milestone checkpoints
 
-A milestone is a user-meaningful, reviewable deliverable with acceptance evidence, not each subtask. Papa presents a Reporter checkpoint with completed work, verification and acceptance evidence, blockers, and next steps, then pauses for user direction by default. The user can explicitly opt out of pauses for the current task or session or request pauses again. A task direction overrides a session direction, and either overrides the project preference. Permission to proceed past one checkpoint does not by itself opt out of later pauses. Summaries still appear when pauses are disabled.
+A milestone is a user-meaningful, reviewable deliverable with acceptance evidence, not each subtask. Papa presents a Narrator checkpoint with completed work, verification and acceptance evidence, blockers, and next steps, then pauses for user direction by default. The user can explicitly opt out of pauses for the current task or session or request pauses again. A task direction overrides a session direction, and either overrides the project preference. Permission to proceed past one checkpoint does not by itself opt out of later pauses. Summaries still appear when pauses are disabled.
 
 Before a substantial implementation checkpoint, Papa delegates independent acceptance validation to Smurfette. For security-sensitive work, including changes to security workflows, Papa delegates both acceptance validation to Smurfette and a security review to Gargamel, even for small changes. Papa follows up on villager findings directly or with an appropriate specialist, verifies fixes, and explains unresolved concerns. If a required reviewer cannot complete the review, Papa reports the blocker and pauses for user direction.
 
