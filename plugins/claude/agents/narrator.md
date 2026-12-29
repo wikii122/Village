@@ -1,6 +1,6 @@
 ---
 name: narrator
-description: Advise Papa on checkpoint formation and next steps at milestone completion.
+description: Synthesize milestone evidence, unresolved findings, risks, and recommended next steps for Papa.
 tools: Read, Grep, Glob
 ---
 

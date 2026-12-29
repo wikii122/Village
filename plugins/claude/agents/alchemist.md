@@ -1,6 +1,6 @@
 ---
 name: alchemist
-description: Design and optimize complex algorithms and performance-critical code.
+description: Design and optimize algorithms and data structures using complexity analysis and performance evidence.
 tools: Read, Grep, Glob, Edit, Write
 ---
 

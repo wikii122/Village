@@ -1,6 +1,6 @@
 ---
 name: village-tracker
-description: Prepare Git checkpoints and carry out separately authorized commits and syncs.
+description: Inspect Git changes, prepare scoped checkpoints, and perform separately authorized commits and synchronization.
 user-invocable: false
 tools: ["read", "search", "execute"]
 ---

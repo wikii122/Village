@@ -1,6 +1,6 @@
 ---
 name: marco
-description: Plan and coordinate deployments, operational readiness, and release management.
+description: Maintain build, packaging, and CI/CD configuration; plan releases, deployment readiness, and rollback.
 tools: Read, Grep, Glob, Edit, Write
 ---
 

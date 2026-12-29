@@ -1,6 +1,6 @@
 ---
 name: village-vanity
-description: Analyze and implement user experience, appearance, and accessibility improvements.
+description: Design and implement intuitive, visually consistent, responsive, and accessible user interfaces.
 user-invocable: false
 tools: ["read", "search", "edit"]
 ---

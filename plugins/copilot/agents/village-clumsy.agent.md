@@ -1,6 +1,6 @@
 ---
 name: village-clumsy
-description: Reproduce failures and find their root cause before anyone fixes them.
+description: Reproduce unexplained failures and isolate their root causes without changing code or tests.
 user-invocable: false
 tools: ["read", "search", "execute"]
 ---

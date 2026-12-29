@@ -1,6 +1,6 @@
 ---
 name: clumsy
-description: Reproduce failures and find their root cause before anyone fixes them.
+description: Reproduce unexplained failures and isolate their root causes without changing code or tests.
 tools: Read, Grep, Glob, Bash
 ---
 

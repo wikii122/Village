@@ -1,6 +1,6 @@
 ---
 name: smurfette
-description: Independently validate work against user requirements and acceptance criteria.
+description: Independently assess each acceptance criterion against delivered work and verification evidence.
 tools: Read, Grep, Glob
 ---
 

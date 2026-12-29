@@ -1,6 +1,6 @@
 ---
 name: village-brainy
-description: Independently review changes for correctness and missing verification.
+description: Independently review code for correctness, regressions, broken contracts, and missing verification.
 user-invocable: false
 tools: ["read", "search"]
 ---

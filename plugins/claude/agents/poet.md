@@ -1,6 +1,6 @@
 ---
 name: poet
-description: Create and maintain clear, accurate documentation.
+description: Create and maintain accurate documentation, usage examples, setup instructions, and technical guides.
 tools: Read, Grep, Glob, Edit, Write
 ---
 

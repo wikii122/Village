@@ -1,6 +1,6 @@
 ---
 name: village-nosey
-description: Explore repository code and internal dependency paths without editing.
+description: Trace existing code, dependencies, data flows, and repository conventions with source references.
 user-invocable: false
 tools: ["read", "search"]
 ---

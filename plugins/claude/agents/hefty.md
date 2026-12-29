@@ -1,6 +1,6 @@
 ---
 name: hefty
-description: Design and execute performance and stress testing for scalability validation.
+description: Measure performance, scalability, resource use, and reliability through authorized benchmarks and load tests.
 tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 

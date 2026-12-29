@@ -1,6 +1,6 @@
 ---
 name: village-poet
-description: Create and maintain clear, accurate documentation.
+description: Create and maintain accurate documentation, usage examples, setup instructions, and technical guides.
 user-invocable: false
 tools: ["read", "search", "edit"]
 ---

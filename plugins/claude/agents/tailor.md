@@ -1,6 +1,6 @@
 ---
 name: tailor
-description: Cut oversized tasks down to size with clear dependencies.
+description: Decompose oversized work into assignable tasks with dependencies, file boundaries, and completion criteria.
 tools: Read, Grep, Glob
 ---
 

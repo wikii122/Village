@@ -22,27 +22,29 @@ Papa coordinates and integrates the work; the following are specialist definitio
 
 | Specialist | Focus |
 | --- | --- |
-| Architect | Architecture, milestones, dependencies, and verification plans |
-| Tailor | Cutting oversized tasks down to size, mapping risks and dependencies |
-| Handy | Bounded implementation and defect fixes |
-| Alchemist | Algorithms, complexity, and performance-critical code |
-| Farmer | Data models, persistence, and migration strategy |
-| Vanity | User experience, appearance, and accessibility |
-| Marco | Delivery, CI/CD, deployment, and operational readiness |
-| Poet | Documentation |
-| Reporter | Read-only external factual research with citations |
-| Hunter | Independent functional and regression testing of implementation changes |
-| Hefty | Performance, load, and stress testing |
-| Brainy | Independent code review |
-| Lazy | Minimality and over-engineering review |
-| Jokey | Mischievous edge-case and misuse scenario design for Hunter to run |
-| Smurfette | Independent requirements and acceptance validation |
-| Gargamel | Security analysis, threat modeling, and test planning |
-| Narrator | Advisory checkpoint summaries and next steps; Papa communicates with the user |
-| Tracker | Git checkpoint inspection and separately authorized commits and syncs |
-| Nosey | Read-only codebase exploration and internal dependency tracing |
-| Clumsy | Reproducing failures and finding root causes before fixes |
-| Miner | Dependency upgrades and compatibility migrations |
+| Architect | System architecture, technical trade-offs, and reviewable milestones |
+| Tailor | Assignable task breakdowns with dependencies, file boundaries, and completion criteria |
+| Handy | Scoped features and evidence-based defect fixes |
+| Alchemist | Algorithms and data structures using complexity analysis and performance evidence |
+| Farmer | Data models, persistence, indexing, migrations, and data integrity |
+| Diplomat | Public APIs, integration contracts, versioning, and backward compatibility |
+| Vanity | Intuitive, visually consistent, responsive, and accessible interfaces |
+| Lookout | Logging, metrics, tracing, diagnostics, and operational visibility |
+| Marco | Build, packaging, and CI/CD configuration; release and rollback planning |
+| Poet | Accurate documentation, examples, setup instructions, and technical guides |
+| Reporter | Current, authoritative external research with citations |
+| Hunter | Independent functional, integration, and regression testing with evidence |
+| Hefty | Authorized performance, scalability, resource, and load testing |
+| Brainy | Independent review for correctness, regressions, contracts, and verification |
+| Lazy | Minimality and the smallest complete solution |
+| Jokey | Prioritized unusual inputs, boundary conditions, misuse, and failure scenarios for Hunter |
+| Smurfette | Independent acceptance-criteria validation against delivered work and evidence |
+| Gargamel | Security requirements, threat models, defensive controls, and evidence review |
+| Narrator | Milestone evidence, unresolved findings, risks, and next-step advice for Papa |
+| Tracker | Git change inspection, scoped checkpoints, and separately authorized commits and syncs |
+| Nosey | Code, dependency, data-flow, and convention tracing with source references |
+| Clumsy | Reproduction and root-cause isolation without code or test changes |
+| Miner | Dependency upgrades, compatibility migrations, deprecations, and code adaptations |
 
 ### Delegation and permissions
 
@@ -54,7 +56,9 @@ Concurrent workers may share the same worktree. Papa should avoid simultaneous e
 
 Delegation adds calls and uses context, but smaller tasks may run on cheaper models. Overall cost depends on model selection, context, number of calls, and host pricing; delegation can reduce or increase it. Keep assignments narrow, provide only relevant context, avoid redundant parallel workers, and use child sessions only when ongoing interaction or retained context justifies them. Village does not pin models or control host billing.
 
-The Claude source explicitly lists read/search tools for Architect, Narrator, Brainy, Gargamel, Tailor, Lazy, Jokey, Nosey, and Smurfette; Alchemist, Farmer, Hefty, Marco, Vanity, Poet, and Miner also list edit/write tools. Reporter lists Claude's `WebSearch` and `WebFetch` tools, which the generator maps to Copilot's `web` tool alias; Reporter does not receive workspace or execution tools. Hefty, Hunter, and Clumsy additionally list `Bash` for testing and reproduction, and Tracker lists `Bash` for Git work. Handy and Papa omit explicit tool lists. The generator maps these selections to Copilot tool names; omitted lists are not a grant or a guarantee of any particular defaults. In particular, a role's intended duties do not prove that a host supplies the execution tools needed to perform them. Actual tool access and approvals depend on the host and its configuration; role instructions and declared tool lists are not a security boundary.
+The Claude source gives read/search-only tools to Architect, Narrator, Brainy, Gargamel, Tailor, Lazy, Jokey, Nosey, and Smurfette. Reporter has web search/fetch tools without workspace access. Diplomat, Lookout, Alchemist, Farmer, Marco, Vanity, Poet, and Miner have read/search/edit tools. Hefty, Hunter, and Clumsy additionally have execution tools for assigned testing or reproduction; Tracker has execution tools for Git work. Handy and Papa omit explicit tool lists. The generator maps declared selections to Copilot tool names; omitted lists are not a grant or a guarantee of any particular defaults. A role's intended duties do not prove that a host supplies the tools needed to perform them. Actual tool access and approvals depend on the host and its configuration; role instructions and declared tool lists are not a security boundary.
+
+Papa should choose one primary specialist whose expertise matches the task's main deliverable, using Handy for general or cross-cutting implementation. Add supporting specialists only for distinct expertise, independent verification, or required review. For dependency upgrades, Miner plans the upgrade, an authorized implementer owns manifest and lockfile edits and installation, and Hunter independently verifies without rewriting those files. The roles overlap intentionally at review boundaries: Jokey designs scenarios for Hunter; Hunter supplies test evidence to Smurfette; Brainy reviews code independently.
 
 ## Example: a multi-milestone change
 

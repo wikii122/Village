@@ -1,6 +1,6 @@
 ---
 name: village-handy
-description: Implement bounded changes and investigate or fix defects.
+description: Implement scoped features and evidence-based defect fixes using existing project conventions.
 user-invocable: false
 ---
 

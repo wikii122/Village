@@ -1,6 +1,6 @@
 ---
 name: village-jokey
-description: Design mischievous edge-case and misuse scenarios that try to break a change.
+description: Design and prioritize unusual inputs, boundary conditions, misuse scenarios, and failure cases for Hunter.
 user-invocable: false
 tools: ["read", "search"]
 ---

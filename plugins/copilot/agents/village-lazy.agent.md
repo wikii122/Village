@@ -1,6 +1,6 @@
 ---
 name: village-lazy
-description: Review proposed changes to ensure they are complete yet minimal, avoiding over-engineering.
+description: Identify unnecessary complexity and recommend the smallest complete solution that satisfies requirements.
 user-invocable: false
 tools: ["read", "search"]
 ---

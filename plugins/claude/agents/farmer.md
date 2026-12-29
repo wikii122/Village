@@ -1,6 +1,6 @@
 ---
 name: farmer
-description: Design persistent storage, data models, and data layer implementations.
+description: Design and implement data models, persistence, indexing, migrations, and data integrity changes.
 tools: Read, Grep, Glob, Edit, Write
 ---
 

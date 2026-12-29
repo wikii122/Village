@@ -1,6 +1,6 @@
 ---
 name: gargamel
-description: Analyze security requirements, perform threat modeling, and plan security testing.
+description: Review security requirements, threat models, defensive controls, and verification evidence without executing tests.
 tools: Read, Grep, Glob
 ---
 
